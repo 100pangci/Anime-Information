@@ -1,5 +1,11 @@
 # AI — Anime Information
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Agent skill / Anime — Order your anime collection"></p>
+
+<p align="center"><a href="#guide-2">使用</a> &nbsp; · &nbsp; <a href="#guide-1">结构</a> &nbsp; · &nbsp; <a href="#guide-3">设计原则</a></p>
+
 **专为整理本地动漫文件而生。**
 
 An Agent Skill for organizing local anime files. It teaches an AI agent to inspect anime libraries, understand common release naming, match external subtitles, and propose safe, reviewable file operations.
@@ -7,6 +13,8 @@ An Agent Skill for organizing local anime files. It teaches an AI agent to inspe
 这是一个 **Anime File Organization Skill**，不是播放器、媒体服务器、下载器、追番订阅管理器，也不是完整的番剧管理平台。项目以 `anime-information/SKILL.md` 和领域参考资料为核心，尽量复用 Agent、Shell、成熟解析器及媒体工具的能力。
 
 本项目以 **Mozilla Public License 2.0 (MPL-2.0)** 发布，详见 [`LICENSE`](LICENSE)。
+
+<a name="guide-1"></a>
 
 ## 结构
 
@@ -20,6 +28,8 @@ Anime-Information/
 ├── README.md
 └── LICENSE
 ```
+
+<a name="guide-2"></a>
 
 ## 使用
 
@@ -40,6 +50,8 @@ cd anime-information
 python3 -m unittest discover -s tests -v
 ```
 
+<a name="guide-3"></a>
+
 ## 设计原则
 
 ```text
@@ -51,3 +63,7 @@ Filesystem First > Media Server First
 ```
 
 当前项目刻意不包含 Web UI、数据库、Docker、下载器、媒体播放或媒体服务器集成。
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ Anime-Information</a></p>
