@@ -16,6 +16,7 @@ description: Safely inspect, identify, classify, and organize local anime files.
 - 确认用户指定的根目录；相对路径先解析为明确路径。只扫描该目录，不扩大到整个磁盘、家目录或相邻挂载点。
 - 先读取用户已有的目录和命名习惯；若目标目录中已有稳定结构，默认保留。
 - 可运行 `python3 <skill目录>/scripts/inspect_anime.py <目标目录>` 获取 JSON 清单。脚本只读；也可用 `find`、`file` 等系统工具补充。保留原始相对路径和目录层级。
+- 先检查 JSON 的 `errors` 和 `skipped`。退出码为 0 仍可能有 `mount-boundary` 跳过项。Windows 上同盘子目录也可能因设备号读数不同被跳过。列出未覆盖的路径，核实目录边界后再补查；不能从不完整清单推断缺集或缺少字幕。
 - 按 `references/naming.md`、`episodes.md`、`subtitles.md`、`extras.md` 的规则识别视频、字幕、字体、图片/扫图、音频/OST、压缩包、光盘镜像、PV、特典和字幕组附带文件。扩展名只是线索；对可疑内容用 `file` 或其他只读工具核验。
 - 不要忽略隐藏项、符号链接、损坏文件、未知扩展名或特殊文件（如 FIFO/socket）；标记出来。扫描符号链接时不沿链接扩展到目标树。
 

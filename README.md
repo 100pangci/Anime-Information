@@ -43,7 +43,21 @@ python3 anime-information/scripts/inspect_anime.py /path/to/anime
 
 脚本向标准输出生成 JSON，不修改文件，并为普通文件提供 `device` / `inode` / `nlink` 信息。若环境已安装 `anitopy`，脚本会使用它解析常见发布名；未安装时会使用保守的轻量回退解析。解析结果仅供参考。
 
-运行脚本测试：
+### 如何判断扫描是否完整
+
+清单的 `schema_version` 当前为 `1`。先检查 `root`，再看以下三个数组：
+
+| 字段 | 应该看什么 |
+| --- | --- |
+| `files` | 按 `relative_path` 排序的文件、符号链接及特殊项。普通目录没有单独条目。字幕项还包含 `subtitle`。 |
+| `errors` | 读取目录或获取文件属性时的错误，包含路径、错误码和消息。即使拿到了部分结果，也要单独处理这些路径。 |
+| `skipped` | 设备号与扫描根目录不同而未进入的子目录，原因记为 `mount-boundary`。 |
+
+正常输出 JSON 时，`errors` 为空返回 `0`，有错误返回 `1`。**返回 0 仍可能有跳过的目录**。无效目录参数返回 `2`，扫描中按 Ctrl+C 返回 `130`。
+
+> Windows 上使用 Python 3.11.11 时，实测同盘普通子目录也可能出现在 `skipped` 中。遇到这种情况，请对照实际目录核实范围。可将已确认属于目标库的子目录单独作为扫描根，再检查其 `skipped`，避免把遗漏误判为缺集。
+
+### 运行脚本测试
 
 ```bash
 cd anime-information
